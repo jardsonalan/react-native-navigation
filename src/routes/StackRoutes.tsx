@@ -1,0 +1,16 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Product } from '@/app/Product';
+import { Home } from '@/app/Home';
+
+const Stack = createNativeStackNavigator()
+
+export function StackRoutes() {
+  return (
+    // screenOptions: A nível de navigator, aplica para todas as telas.
+    <Stack.Navigator initialRouteName='home' screenOptions={{ headerShown: false }}>
+      {/* screenOptions: A nível de screen, aplica apenas para aquela tela específica. */}
+      <Stack.Screen name="home" component={Home} />
+      <Stack.Screen name="product" component={Product} />
+    </Stack.Navigator>
+  )
+}
